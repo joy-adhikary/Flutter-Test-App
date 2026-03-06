@@ -10,11 +10,22 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
       home: Scaffold(
-        body: Center(
-          child: Tile('A', HitType.hit),
+        appBar: AppBar(
+          title: Align(
+            alignment: Alignment.centerLeft,
+            child: Container(
+              padding: const EdgeInsets.all(8.0),
+              color: Colors.cyan,
+              child: Text('Wordle'),
+            ),
+          ),
         ),
+        body: Align(
+          alignment: Alignment.center,
+          child: GamePage(),
+        )
       ),
     );
   }
@@ -29,16 +40,16 @@ class Tile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 50,
-      height: 50,
+      width: 70,
+      height: 70,
       decoration: BoxDecoration(
-        border: Border.all(color:Colors.grey.shade300),
-        color: switch(hitType){
+        border: Border.all(color: Colors.grey.shade300),
+        color: switch (hitType) {
           HitType.hit => Colors.green,
           HitType.partial => Colors.yellow,
           HitType.miss => Colors.grey,
           _ => Colors.white,
-        }
+        },
       ),
       child: Center(
         child: Text(
@@ -46,6 +57,33 @@ class Tile extends StatelessWidget {
           style: Theme.of(context).textTheme.titleLarge,
         ),
       ),
+    );
+  }
+}
+
+class GamePage extends StatelessWidget {
+  GamePage({super.key});
+  // This object is part of the game.dart file.
+  // It manages wordle logic, and is outside the scope of this tutorial.
+  final Game _game = Game();
+
+  @override
+  Widget build(BuildContext context) {
+    // TODO: Replace with screen contents
+    return Padding(
+       padding: const EdgeInsets.all(8.0),
+       child: Column(
+        spacing: 0.8,
+        children: [
+          for(var guess in _game.guesses)
+            Row(
+              spacing: 0.8,
+              children: [
+                for (var letter in guess) Tile(letter.char, letter.type),
+              ],
+            ),
+        ],
+       ),
     );
   }
 }
