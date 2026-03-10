@@ -22,10 +22,7 @@ class MainApp extends StatelessWidget {
             ),
           ),
         ),
-        body: Align(
-          alignment: Alignment.center,
-          child: GamePage(),
-        )
+        body: Align(alignment: Alignment.center, child: GamePage()),
       ),
     );
   }
@@ -71,11 +68,11 @@ class GamePage extends StatelessWidget {
   Widget build(BuildContext context) {
     // TODO: Replace with screen contents
     return Padding(
-       padding: const EdgeInsets.all(8.0),
-       child: Column(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
         spacing: 0.8,
         children: [
-          for(var guess in _game.guesses)
+          for (var guess in _game.guesses)
             Row(
               spacing: 0.8,
               children: [
@@ -83,7 +80,40 @@ class GamePage extends StatelessWidget {
               ],
             ),
         ],
-       ),
+      ),
+    );
+  }
+}
+
+class GuessInput extends StatelessWidget {
+  const GuessInput({super.key, required this.onGuessSubmit});
+
+  // final member of the GuessInput widget, which is a callback function that takes a String argument.
+  final void Function(String) onGuessSubmit;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        // expanded widget to make the text field take up all available horizontal space
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: TextField(
+              maxLength: 5,
+              decoration: const InputDecoration(
+                hintText: 'Enter your guess...',
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                )
+              ),
+              onSubmitted: (value) {
+                onGuessSubmit(value);
+              },
+            ),
+          ),
+        ),
+      ],
     );
   }
 }
