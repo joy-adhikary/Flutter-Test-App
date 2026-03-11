@@ -79,6 +79,15 @@ class GamePage extends StatelessWidget {
                 for (var letter in guess) Tile(letter.char, letter.type),
               ],
             ),
+          SizedBox(
+            width: 400,
+            height: 100,
+            child: GuessInput(
+              onGuessSubmit: (String guess) {
+                print('Printing guess: $guess');
+              },
+            ),
+          ),
         ],
       ),
     );
@@ -86,10 +95,16 @@ class GamePage extends StatelessWidget {
 }
 
 class GuessInput extends StatelessWidget {
-  const GuessInput({super.key, required this.onGuessSubmit});
+  GuessInput({super.key, required this.onGuessSubmit});
 
   // final member of the GuessInput widget, which is a callback function that takes a String argument.
   final void Function(String) onGuessSubmit;
+
+  // text controller to control text field input, clear, and access the current value of the text field.
+  final TextEditingController _textController = TextEditingController();
+
+  // to remove and invoce input keyboard when the widget is built and destroyed, respectively.
+  final FocusNode _focusNode = FocusNode();
 
   @override
   Widget build(BuildContext context) {
@@ -101,14 +116,19 @@ class GuessInput extends StatelessWidget {
             padding: const EdgeInsets.all(8.0),
             child: TextField(
               maxLength: 5,
+              autofocus: true,
+              focusNode: _focusNode,
+              controller: _textController,
               decoration: const InputDecoration(
                 hintText: 'Enter your guess...',
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.all(Radius.circular(8.0)),
-                )
+                ),
               ),
-              onSubmitted: (value) {
-                onGuessSubmit(value);
+              onSubmitted: (String value) {
+                onGuessSubmit(_textController.text.trim());
+                _textController.clear();
+                _focusNode.requestFocus();
               },
             ),
           ),
