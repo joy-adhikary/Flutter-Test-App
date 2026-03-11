@@ -106,6 +106,12 @@ class GuessInput extends StatelessWidget {
   // to remove and invoce input keyboard when the widget is built and destroyed, respectively.
   final FocusNode _focusNode = FocusNode();
 
+  void _onTextSubmit() {
+    onGuessSubmit(_textController.text.trim());
+    _textController.clear();
+    _focusNode.requestFocus();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -126,12 +132,18 @@ class GuessInput extends StatelessWidget {
                 ),
               ),
               onSubmitted: (String value) {
-                onGuessSubmit(_textController.text.trim());
-                _textController.clear();
-                _focusNode.requestFocus();
+                _onTextSubmit();
               },
             ),
           ),
+        ),
+        IconButton(
+          padding: EdgeInsets.zero,
+          highlightColor: Color.fromARGB(0, 240, 7, 186),
+          onPressed: () {
+            _onTextSubmit();
+          },
+          icon: Icon(Icons.arrow_circle_up),
         ),
       ],
     );
